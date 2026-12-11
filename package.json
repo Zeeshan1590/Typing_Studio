@@ -1,0 +1,81 @@
+{
+  "name": "typing-studio",
+  "productName": "Typing Studio",
+  "version": "0.4.0",
+  "description": "An offline touch-typing studio for Windows",
+  "author": "Typing Studio",
+  "private": true,
+  "type": "module",
+  "main": "build/electron/main.cjs",
+  "scripts": {
+    "prepare:assets": "node scripts/assets.mjs",
+    "build": "npm run prepare:assets && tsc --noEmit && vite build && node scripts/desktop.mjs",
+    "start": "npm run build && node scripts/start.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "test:renderer": "esbuild packages/database/store.ts --bundle --platform=node --format=esm --outfile=build/test/store.mjs && node scripts/preview-check.mjs",
+    "package:win": "npm run build && electron-builder --win nsis --x64"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@react-three/fiber": "^9.4.0",
+    "@types/three": "^0.180.0",
+    "drizzle-orm": "0.45.4",
+    "lucide-react": "^0.552.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@tailwindcss/vite": "^4.1.16",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^24.9.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "electron": "45.5.0",
+    "electron-builder": "26.18.0",
+    "esbuild": "^0.25.11",
+    "jsdom": "^27.1.0",
+    "tailwindcss": "^4.1.16",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0",
+    "vitest": "^4.0.7"
+  },
+  "build": {
+    "appId": "studio.typing.desktop",
+    "directories": {
+      "output": "release",
+      "buildResources": "assets"
+    },
+    "files": [
+      "build/electron/**/*",
+      "dist/**/*",
+      "package.json",
+      "!node_modules/**/*"
+    ],
+    "asar": true,
+    "afterPack": "./scripts/verify-package.cjs",
+    "toolsets": {
+      "nsis": "1.2.1",
+      "winCodeSign": "1.1.0"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/studio.ico",
+      "artifactName": "Typing-Studio-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "installerIcon": "assets/studio.ico",
+      "uninstallerIcon": "assets/studio.ico"
+    }
+  }
+}

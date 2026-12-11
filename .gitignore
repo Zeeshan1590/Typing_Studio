@@ -1,0 +1,11 @@
+.tools/
+node_modules/
+dist/
+build/
+release/
+images/
+/r2-practice-diag/
+test-results/
+playwright-report/
+coverage/
+*.log
